@@ -1,46 +1,126 @@
-# Getting Started with Create React App
+# Fonepay Dynamic QR React App
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+A modern React TypeScript application for generating dynamic QR codes with Fonepay integration.
 
-## Available Scripts
+## 🚀 Features
 
-In the project directory, you can run:
+- **Dynamic QR Generation**: Real-time QR code generation via backend API
+- **Mock API Support**: Development mode with mock API for testing
+- **TypeScript**: Full type safety and better development experience
+- **Responsive Design**: Mobile-friendly UI with modern styling
+- **Error Handling**: Comprehensive error handling with retry functionality
+- **Loading States**: Smooth loading animations and user feedback
 
-### `npm start`
+## 📦 Installation
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in the browser.
+```bash
+# Clone or navigate to the project
+cd fonepay-dynamic-qr
 
-The page will reload if you make edits.\
-You will also see any lint errors in the console.
+# Install dependencies
+npm install
 
-### `npm test`
+# Start development server
+npm start
+```
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+## 🔧 Configuration
 
-### `npm run build`
+### Environment Variables (.env)
+```env
+REACT_APP_API_BASE_URL=http://localhost:8080
+REACT_APP_FONEPAY_MERCHANT_CODE=fonepay123
+```
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+## 🏗️ Project Structure
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+```
+src/
+├── components/
+│   └── FonepayDynamicQR.tsx    # Main QR component
+├── services/
+│   └── fonepayAPI.ts           # API service with mock support
+├── App.tsx                     # Main app component
+└── index.tsx                   # Entry point
+```
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+## 🎯 Usage
 
-### `npm run eject`
+1. **Development Mode**: 
+   - Runs with mock API if backend is not available
+   - Simulates real API responses with 2-second delay
+   - 90% success rate simulation
 
-**Note: this is a one-way operation. Once you `eject`, you can’t go back!**
+2. **Production Mode**:
+   - Connects to actual backend API
+   - Requires backend server running on configured URL
 
-If you aren’t satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+## 🔌 Backend Integration
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you’re on your own.
+The component expects a backend API endpoint:
 
-You don’t have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn’t feel obligated to use this feature. However we understand that this tool wouldn’t be useful if you couldn’t customize it when you are ready for it.
+```
+POST /api/generate-fonepay-qr
+Content-Type: application/json
 
-## Learn More
+Request:
+{
+  "amount": 100,
+  "remarks": "Test Payment"
+}
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+Response:
+{
+  "success": true,
+  "qrString": "fonepay://pay?amount=100&merchant=...",
+  "message": "QR generated successfully"
+}
+```
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+## 🧪 Testing
+
+```bash
+# Run tests
+npm test
+
+# Build for production
+npm run build
+```
+
+## 📱 Component Props
+
+```typescript
+interface FonepayDynamicQRProps {
+  amount: number;    // Payment amount
+  remarks: string;   // Payment description
+}
+```
+
+## 🎨 Features
+
+- **Loading Animation**: Spinning loader during QR generation
+- **Error Handling**: User-friendly error messages with retry button
+- **Responsive Design**: Works on desktop and mobile devices
+- **Mock API**: Development testing without backend dependency
+- **TypeScript**: Full type safety and IntelliSense support
+
+## 🚀 Deployment
+
+```bash
+# Build for production
+npm run build
+
+# Serve build files
+npx serve -s build
+```
+
+## 🔒 Security Notes
+
+- Never expose merchant secrets in frontend code
+- Use HTTPS in production
+- Validate all inputs on backend
+- Implement proper error logging
+
+## 📞 Support
+
+For backend integration, refer to the Spring Boot documentation in the main project folder.# fonepay-dynamic-qr
