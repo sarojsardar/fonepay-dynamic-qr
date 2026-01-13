@@ -33,21 +33,37 @@ export class FonepayAPIService {
   private baseURL: string;
 
   constructor() {
-    this.baseURL = process.env.REACT_APP_API_BASE_URL || 'http://localhost:8080';
+    this.baseURL = process.env.REACT_APP_API_BASE_URL || 'http://127.0.0.1:8000';
   }
 
   async generateDynamicQR(amount: number, remarks: string) {
-    // Skip backend API call and generate QR directly
-    const PID = process.env.REACT_APP_FONEPAY_MERCHANT_CODE || 'fonepay123';
-    const PRN = `TXN${Date.now()}`;
-    const qrString = `FONEPAY,${PID},${amount},${encodeURIComponent(remarks)},${PRN}`;
-    
-    return {
-      success: true,
-      qrString,
-      transactionId: PRN,
-      message: 'QR code generated successfully'
-    };
+    try {
+      const response = await fetch(`${this.baseURL}/api/generate-fonepay-qr`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({ amount, remarks }),
+      });
+
+      if (!response.ok) {
+        throw new Error('Backend API not available');
+      }
+
+      return await response.json();
+    } catch (error) {
+      // Fallback to client-side generation if backend is not available
+      const PID = process.env.REACT_APP_FONEPAY_MERCHANT_CODE || 'fonepay123';
+      const PRN = `TXN${Date.now()}`;
+      const qrString = `FONEPAY,${PID},${amount},${encodeURIComponent(remarks)},${PRN}`;
+      
+      return {
+        success: true,
+        qrString,
+        transactionId: PRN,
+        message: 'QR code generated successfully'
+      };
+    }
   }
 }
 
